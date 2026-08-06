@@ -1,7 +1,12 @@
+from dotenv import load_dotenv
+import os
+
+# Load .env file
+load_dotenv()
+
 from sqlalchemy import create_engine, pool, event
 from sqlalchemy.orm import sessionmaker, Session
 from typing import Generator
-import os
 import logging
 
 logger = logging.getLogger(__name__)

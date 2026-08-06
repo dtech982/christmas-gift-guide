@@ -58,14 +58,9 @@ class Account(Base):
     
     # Relationships
     sessions_created = relationship("Session", back_populates="organizer", foreign_keys="Session.organizer_id")
-    session_participants = relationship("SessionParticipant", back_populates="account")
+    session_participants = relationship("SessionParticipant", back_populates="account", foreign_keys="[SessionParticipant.account_id]")
     form_responses = relationship("FormResponse", back_populates="account")
     sensitive_data = relationship("SensitiveData", back_populates="account", uselist=False)
-    
-    __table_args__ = (
-        Index('ix_accounts_email_hash', 'email_hash'),
-        Index('ix_accounts_email', 'email'),
-    )
 
 # ============================================================================
 # SESSION & PARTICIPANTS
@@ -108,7 +103,7 @@ class SessionParticipant(Base):
     
     # Relationships
     session = relationship("Session", back_populates="participants")
-    account = relationship("Account", back_populates="session_participants")
+    account = relationship("Account", back_populates="session_participants", foreign_keys=[account_id])
     
     __table_args__ = (
         Index('ix_session_participants_session_account', 'session_id', 'account_id'),
